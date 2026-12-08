@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173e5c">
+<meta name="description" content="12-week strength and incline walking workout tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>12-Week Workout Tracker</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172b3a;background:#f2f5f7;--navy:#173e5c;--blue:#e5eff6;--border:#d5dee5;--muted:#637482;--green:#e6f3e8}
+*{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:white;padding:22px 16px 18px}header h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#dce8ef;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 14px 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-2px}.stat,.card{background:white;border:1px solid var(--border);border-radius:12px;padding:13px}.stat small,.muted{color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:3px}.weekbox{margin-top:12px}.weekbox input{width:100%}.bar{height:7px;background:#e2e8ed;border-radius:8px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:#2876a8;width:0}.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tabs button,.btn{border:1px solid var(--border);background:white;color:#173e5c;border-radius:9px;padding:10px 13px;font-weight:650;white-space:nowrap}.tabs button.active,.btn.primary{background:var(--navy);color:white}.section h2{font-size:18px;margin:12px 0}.card{margin:10px 0}.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:start}.card h3{font-size:16px;margin:0}.pill{font-size:11px;background:var(--blue);padding:4px 8px;border-radius:20px;color:#244c68}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input,select,textarea{font:inherit;width:100%;min-width:0;border:1px solid var(--border);border-radius:8px;padding:9px;background:#fbfcfd;color:#172b3a}input[type=range]{padding:0}input[type=number]{appearance:textfield}.planned{font-size:22px;font-weight:750;padding:6px 0}.note{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.actions .right{margin-left:auto}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:560px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--border)}th{color:var(--muted)}.hidden{display:none!important}.savehint{font-size:12px;color:#23623b;margin-top:10px}.footer{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px}.empty{padding:12px;color:var(--muted)}@media(min-width:600px){header{padding-left:max(20px,calc((100% - 730px)/2));padding-right:max(20px,calc((100% - 730px)/2))}.wrap{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><h1>12-Week Workout Tracker</h1><p>Strength training + incline walking · 4 days per week</p></div></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><small>Selected week</small><b id="weekStat">1 / 12</b></div><div class="stat"><small>Entries logged</small><b id="loggedStat">0</b></div><div class="stat"><small>Completion</small><b id="completionStat">0%</b></div></div>
+<div class="card weekbox"><div style="display:flex;justify-content:space-between"><b>Training week</b><b id="weekLabel">Week 1</b></div><input id="weekRange" type="range" min="1" max="12" value="1"><div class="bar"><span id="bar"></span></div></div>
+<nav class="tabs"><button class="active" data-tab="strength">🏋️ Strength</button><button data-tab="walking">🚶 Incline walk</button><button data-tab="overview">📈 Overview</button></nav>
+<section id="strength" class="section"><h2>Strength sessions</h2><p class="note">Record your actual weight, completed sets and reps. Select “Yes” for progression only if all prescribed reps were completed with good technique and around 1–3 reps in reserve.</p><div id="lifts"></div><div class="card note"><b>Progression rules</b><br>Squat +2.5 kg · Deadlift +2.5 kg · Bench +1 kg. Increases are targets, not automatic. If you miss the target, repeat your actual weight next week. If you repeatedly struggle, reduce the load by 5–10%.</div></section>
+<section id="walking" class="section hidden"><h2>Incline walking log</h2><p class="note">Suggested settings are starting guides. Walk upright without relying on the handrails. Adjust effort to a manageable level.</p><div id="walks"></div></section>
+<section id="overview" class="section hidden"><h2>12-week history</h2><div class="card"><b>Strength history (actual weights)</b><div class="tablewrap"><table><thead><tr><th>Week</th><th>Mon squat</th><th>Mon bench</th><th>Deadlift</th><th>Thu bench</th><th>Sat squat</th></tr></thead><tbody id="strengthHistory"></tbody></table></div></div><div class="card"><b>Walking history</b><div class="tablewrap"><table><thead><tr><th>Week</th><th>Day</th><th>Minutes</th><th>Incline</th><th>Speed</th></tr></thead><tbody id="walkHistory"></tbody></table></div></div><div class="card"><b>Backup your records</b><p class="note">Your entries are saved on this device/browser. Export a backup before changing phones or clearing browser data.</p><div class="actions"><button class="btn primary" id="export">Export backup</button><label class="btn" for="importFile" style="margin:0;cursor:pointer">Import backup</label><input id="importFile" type="file" accept="application/json" class="hidden"></div><button class="btn" id="reset">Reset all records</button></div></section>
+<div class="actions"><button class="btn" id="prev">← Previous week</button><button class="btn primary" id="next">Next week →</button></div>
+<div class="savehint" id="saveHint">✓ Auto-save is on for this browser.</div>
+<p class="footer">Warm up with lighter sets before working sets. Monday: squat 50 kg 3×5 + bench 20 kg 3×8. Thursday: deadlift 40 kg 3×5 + bench 20 kg 3×8. Saturday: squat 40 kg 3×8. Tuesday: 30-minute walk. Incline walking on lifting days is 15–17 minutes to help fit the 45-minute target; Saturday walking is 30 minutes. Sharp pain, dizziness or unusual symptoms are reasons to stop.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='workoutTracker12_v1';
+let state={lifts:{},walks:{}},week=1,tab='strength';
+const lifts=[
+{day:'Monday',name:'Back Squat',sets:3,reps:5,start:50,inc:2.5,key:'ms'},
+{day:'Monday',name:'Bench Press',sets:3,reps:8,start:20,inc:1,key:'mb'},
+{day:'Thursday',name:'Conventional Deadlift',sets:3,reps:5,start:40,inc:2.5,key:'td'},
+{day:'Thursday',name:'Bench Press',sets:3,reps:8,start:20,inc:1,key:'tb'},
+{day:'Saturday',name:'Back Squat',sets:3,reps:8,start:40,inc:2.5,key:'ss'}
+];
+const days=[{day:'Monday',mins:15},{day:'Tuesday',mins:30},{day:'Thursday',mins:15},{day:'Saturday',mins:30}];
+const id=(w,k)=>w+'_'+k;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));$('saveHint').textContent='✓ Saved on this device at '+new Date().toLocaleTimeString();}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.lifts&&x.walks)state=x;}catch(e){}}
+function actual(d){return d&&d.actual!==''&&d.actual!=null?Number(d.actual):null}
+function planned(w,s){if(w===1)return s.start;let p=state.lifts[id(w-1,s.key)];if(!p)return s.start;let a=actual(p);if(p.pass==='Yes')return (a??planned(w-1,s))+s.inc;return a??planned(w-1,s);}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderLifts(){
+$('lifts').innerHTML=lifts.map(s=>{let k=id(week,s.key),d=state.lifts[k]||{},p=planned(week,s);
+return `<article class="card"><div class="cardhead"><div><h3>${s.name}</h3><span class="muted" style="font-size:12px">${s.day} · ${s.sets} sets × ${s.reps} reps</span></div><span class="pill">+${s.inc} kg target</span></div><div class="grid"><div><label>Planned weight</label><div class="planned">${p.toFixed(1)} kg</div></div><div><label>Actual weight (kg)</label><input type="number" min="0" step=".5" data-lift="${s.key}" data-field="actual" value="${safe(d.actual)}" placeholder="e.g. 50"></div><div><label>Sets completed</label><input type="number" min="0" max="3" step="1" data-lift="${s.key}" data-field="sets" value="${safe(d.sets)}" placeholder="e.g. 3"></div><div><label>Reps per set</label><input data-lift="${s.key}" data-field="reps" value="${safe(d.reps)}" placeholder="e.g. 5, 5, 5"></div><div><label>Technique good?</label><select data-lift="${s.key}" data-field="tech"><option value="">Select</option><option ${d.tech==='Yes'?'selected':''}>Yes</option><option ${d.tech==='No'?'selected':''}>No</option></select></div><div><label>Progression achieved?</label><select data-lift="${s.key}" data-field="pass"><option value="">Select</option><option ${d.pass==='Yes'?'selected':''}>Yes</option><option ${d.pass==='No'?'selected':''}>No</option></select></div></div><div style="margin-top:10px"><label>Notes</label><input data-lift="${s.key}" data-field="notes" value="${safe(d.notes)}" placeholder="How did it feel?"></div><p class="note">Next week's planned weight: ${d.pass==='Yes'?((actual(d)??p)+s.inc).toFixed(1)+' kg':d.pass==='No'?(actual(d)??p).toFixed(1)+' kg':'pending your result'}</p></article>`}).join('');
+$('lifts').querySelectorAll('[data-lift]').forEach(el=>el.addEventListener('change',e=>{let k=id(week,e.target.dataset.lift);state.lifts[k]=state.lifts[k]||{};state.lifts[k][e.target.dataset.field]=e.target.value;save();updateStats();}));
+}
+function walkSettings(w,day){let inc=Math.min(8,5+w-1),speed=w<=4?4:Math.min(4.5,4+(w-4)*.1);return {inc:(day==='Tuesday'||day==='Saturday')?inc:Math.min(6,inc),speed};}
+function renderWalks(){
+$('walks').innerHTML=days.map(x=>{let k=id(week,x.day),d=state.walks[k]||{},g=walkSettings(week,x.day);return `<article class="card"><div class="cardhead"><h3>${x.day}</h3><span class="pill">Target ${x.mins} min</span></div><div class="grid"><div><label>Suggested incline</label><div class="planned">${g.inc}%</div></div><div><label>Suggested speed</label><div class="planned">${g.speed.toFixed(1)} km/h</div></div><div><label>Actual duration (min)</label><input type="number" min="0" data-walk="${x.day}" data-field="duration" value="${safe(d.duration)}" placeholder="Minutes"></div><div><label>Actual incline (%)</label><input type="number" min="0" max="20" step=".5" data-walk="${x.day}" data-field="incline" value="${safe(d.incline)}" placeholder="%"></div><div><label>Actual speed (km/h)</label><input type="number" min="0" step=".1" data-walk="${x.day}" data-field="speed" value="${safe(d.speed)}" placeholder="km/h"></div><div><label>Effort (1–10)</label><input type="number" min="1" max="10" data-walk="${x.day}" data-field="effort" value="${safe(d.effort)}" placeholder="1–10"></div></div><div style="margin-top:10px"><label>Notes</label><input data-walk="${x.day}" data-field="notes" value="${safe(d.notes)}" placeholder="Optional notes"></div></article>`}).join('');
+$('walks').querySelectorAll('[data-walk]').forEach(el=>el.addEventListener('change',e=>{let k=id(week,e.target.dataset.walk);state.walks[k]=state.walks[k]||{};state.walks[k][e.target.dataset.field]=e.target.value;save();updateStats();}));
+}
+function updateStats(){let total=0,done=0;for(let w=1;w<=12;w++){for(let s of lifts){total++;let d=state.lifts[id(w,s.key)];if(d&&d.actual!==''&&d.actual!=null&&d.sets!=='')done++;}for(let x of days){total++;let d=state.walks[id(w,x.day)];if(d&&d.duration!==''&&d.duration!=null)done++;}}$('weekStat').textContent=week+' / 12';$('weekLabel').textContent='Week '+week;$('loggedStat').textContent=done;$('completionStat').textContent=Math.round(done/total*100)+'%';$('bar').style.width=(week/12*100)+'%';$('weekRange').value=week;}
+function renderHistory(){
+$('strengthHistory').innerHTML=Array.from({length:12},(_,i)=>{let w=i+1;return `<tr><td>${w}</td>${lifts.map(s=>{let d=state.lifts[id(w,s.key)];return `<td>${d&&d.actual!==''&&d.actual!=null?safe(d.actual)+' kg':'—'}</td>`}).join('')}</tr>`}).join('');
+$('walkHistory').innerHTML=Array.from({length:12},(_,i)=>days.map(x=>{let d=state.walks[id(i+1,x.day)]||{};return `<tr><td>${i+1}</td><td>${x.day}</td><td>${d.duration?safe(d.duration)+' min':'—'}</td><td>${d.incline?safe(d.incline)+'%':'—'}</td><td>${d.speed?safe(d.speed):'—'}</td></tr>`}).join('')).join('');
+}
+function render(){renderLifts();renderWalks();updateStats();if(tab==='overview')renderHistory();}
+function showTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['strength','walking','overview'].forEach(x=>$(x).classList.toggle('hidden',x!==t));if(t==='overview')renderHistory();}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('weekRange').addEventListener('input',e=>{week=Number(e.target.value);render();});
+$('prev').addEventListener('click',()=>{week=Math.max(1,week-1);render();});
+$('next').addEventListener('click',()=>{week=Math.min(12,week+1);render();});
+$('reset').addEventListener('click',()=>{if(confirm('Permanently clear all workout records from this browser? Export a backup first if needed.')){state={lifts:{},walks:{}};save();render();}});
+$('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='workout-tracker-backup.json';a.click();URL.revokeObjectURL(a.href);});
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.lifts||!x.walks)throw Error();state=x;save();render();alert('Backup imported.');}catch(err){alert('Could not import this backup file.');}e.target.value='';});
+load();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
